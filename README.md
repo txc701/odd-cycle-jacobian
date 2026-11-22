@@ -1,0 +1,137 @@
+# Odd-cycle Jacobians and bases for pairs of graphs
+
+## The result
+
+For every pair of odd integers n, m >= 3, index variables x_{ij} by
+(i, j) in Z/nZ x Z/mZ and let
+
+    p_{ij} = x_{ij} x_{i+1,j+1} - x_{i,j+1} x_{i+1,j}
+
+be the nm cyclically arranged 2-minors. **Theorem 3.3** of the manuscript
+states that the nm-by-nm Jacobian
+
+    A_{n,m}(X) = ( d p_{ij} / d x_{ab} )
+
+has nonzero determinant as a polynomial in Q[x_{ij}]. The proof exhibits
+explicit integer weights w_{ij} under which the lowest-weight part of
+det A_{n,m}(X) is a single monomial with coefficient +-2: the initial matrix
+is, up to row signs, the unsigned incidence matrix of a connected unicyclic
+graph whose unique cycle has odd length m, and that incidence matrix has
+determinant +-2 (Lemmas 2.1, 2.2, 3.1, 3.2).
+
+Consequences for the ideals J_{G,H} of Landsittel and Nevo
+([arXiv:2607.07458](https://arxiv.org/abs/2607.07458), "Analytic Spread via
+Linear Matroids"), all in characteristic zero:
+
+* **Theorem 4.2.** For graphs G, H on n, m >= 3 vertices, the rows of the
+  Jacobian H(G,H) form a basis of the row space of H(K_n,K_m), equivalently
+  l(J_{G,H}) = |E(G)||E(H)| = nm, if and only if both G and H are disjoint
+  unions of odd cycles. This is the characteristic-zero case of their
+  Conjecture 1.10.
+* **Corollary 4.3.** l(J_{C_n,C_m}) = nm for odd n, m >= 3. This is the
+  odd-odd line of their Conjecture 6.8. The two even lines (nm-1 and nm-2)
+  are not addressed.
+
+The translation from Jacobian rank to analytic spread is *not* proved here. It
+is quoted from Landsittel-Nevo, Proposition 1.4 (rank of H(G,H) equals
+l(J_{G,H}) over fields of characteristic zero or characteristic larger than
+2^{nm}), and the value l(J_{K_n,K_m}) = nm is quoted from their Lemma 5.1
+(stated as Theorem 1.6(1) in their introduction). Everything else in the
+manuscript is proved directly.
+
+## Where to find the proof
+
+| What | File |
+|---|---|
+| The paper (LaTeX source and compiled PDF, 10 pages) | `manuscript/ODD_CYCLE_JACOBIAN_MANUSCRIPT.tex`, `manuscript/ODD_CYCLE_JACOBIAN_MANUSCRIPT.pdf` |
+| Verified natural-language blueprint the paper was written from (Lemmas 1-3 and the Theorem) | `docs/blueprint_verified.md` |
+| Statement-by-statement map from the paper to the blueprint and audit | `docs/MANUSCRIPT_CORRESPONDENCE.md` |
+| Reduction from the odd-cycle determinant to the basis-pair classification | `docs/BASIS_REDUCTION.md` |
+| Cold-start adversarial audit of the blueprint and of the reduction | `docs/INDEPENDENT_AUDIT.md` |
+| Original problem statement given to the reasoning system | `docs/PROBLEM_STATEMENT.md` |
+
+Reading order for a mathematician: the manuscript first (Section 2 for the
+initial-form lemma, Section 3 for the construction, Section 4 for the
+graph-pair consequences), then `docs/MANUSCRIPT_CORRESPONDENCE.md` to see
+which lines of the blueprint and audit support each statement.
+
+## How to run the checker
+
+Requires Python 3 only (standard library). From the repository root:
+
+    python3 checker/check_tropical_construction.py
+
+Expected output: `checked 28 odd pairs through 15`. For each odd pair
+3 <= n <= m <= 15 the script builds the array D of Section 3, checks that
+its row and column sums are zero and that all entries are nonzero, integrates
+it to weights w, checks that the cyclic mixed differences of w equal D,
+builds the selected graph, checks that it is connected, non-bipartite, and
+has a 2-core of size exactly m, and computes the determinant of its unsigned
+incidence matrix modulo the prime 1,000,003, asserting that it is +-2. Use
+`--max-odd N` to extend the range and `--prime P` to change the modulus
+(P must be prime; the script does not check this).
+
+A second script with an independent implementation of the small cases is
+
+    cd checker && python3 check_independent_audit.py
+
+It computes exact integer determinants of A_{n,m} at the point x = 2^w for
+odd n, m in {3, 5, 7}, expands all 448 nonzero Leibniz terms of the 9-by-9
+case (3,3) to confirm that exactly two lowest-weight permutations survive
+with total coefficient 2, and repeats the structural sweep for all 325 odd
+pairs through 51. See `REPRODUCTION.md` for the exact commands run when this
+repository was assembled and the output observed.
+
+## What has and has not been verified
+
+Three different things are in this repository, and they should not be
+confused.
+
+1. **The mathematical proof.** The manuscript gives a uniform argument for all
+   odd n, m. Its logic depends on no computation. It has been read by its
+   author and by the reviewers described below, but it has **not** been
+   refereed by a journal or checked by a mathematician outside this project.
+2. **Finite computer checks.** `check_tropical_construction.py` verifies the
+   construction for finitely many pairs (28 by default, 325 structurally in
+   the audit script). These checks catch errors in the formulas for D, w and
+   the graph; they prove nothing about the general case.
+3. **Informal AI review.** The proof was found in September 2026 by the
+   Rethlas generation agent (an informal reasoning agent; see Ju et al.,
+   "Automated Conjecture Resolution with Formal Verification",
+   [arXiv:2604.03789](https://arxiv.org/abs/2604.03789), and the
+   [Rethlas repository](https://github.com/frenzymath/Rethlas)). The Rethlas
+   verification agent returned the verdict `correct` with no critical errors
+   and no gaps (`docs/rethlas_verification_verdict.json`,
+   `docs/pilot_report.md`). A separate cold-start adversarial audit was then
+   carried out without reading that verdict first; its report is
+   `docs/INDEPENDENT_AUDIT.md`, with its executed commands in
+   `docs/independent_audit_checks.txt`. All of these are natural-language
+   reviews by language-model agents. **There is no Lean or other
+   proof-assistant formalization of this result.**
+
+## Status of the source paper
+
+The manuscript cites Landsittel-Nevo arXiv:2607.07458 **v1** (submitted
+8 July 2026). On 21 November 2026 the arXiv abstract page still listed only
+v1, and the numbering Proposition 1.4, Theorem 1.6, Conjecture 1.10,
+Conjecture 6.8 was confirmed against the v1 PDF. The paper's TeX source and
+PDF are not bundled here; see `docs/SOURCE_STATUS.md` for the September 2026
+check. No published or preprint resolution of Conjecture 1.10 or
+Conjecture 6.8 was found in arXiv full-text searches on 21 November 2026
+(queries recorded in `PROVENANCE.md`). A search is not proof that none exists.
+
+## Repository layout
+
+    README.md                 this file
+    REPRODUCTION.md           exact commands and observed output
+    PROVENANCE.md             how the files were produced and frozen
+    LICENSE                   Apache License 2.0 (applies to the code)
+    manuscript/               LaTeX source and compiled PDF
+    checker/                  the two Python checkers
+    docs/                     blueprint, audit, correspondence notes, records
+
+## License
+
+The checker scripts are released under the Apache License 2.0 (`LICENSE`).
+The license of the manuscript text is to be decided by the author before
+public release.

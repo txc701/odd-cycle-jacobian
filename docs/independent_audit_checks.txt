@@ -1,0 +1,23 @@
+Independent audit, 2026-09-08. Working directory: repository root.
+Python 3.13.0. No optimized (-O) execution. Both commands exited 0.
+
+$ python3 agents/generation/results/analytic_spread_odd_cycles/check_tropical_construction.py
+checked 28 odd pairs through 15
+
+$ python3 agents/generation/results/analytic_spread_odd_cycles/check_independent_audit.py
+(3,3): det(initial)=2; det A(2^w)=16000; shift=1
+(3,3) exhaustive: 448 permutations; 54 surviving monomials; lowest weight=6; 2 lowest permutations; one lowest monomial=(0, 3, 0, 3, 0, 0, 0, 0, 3); coefficient=2
+(3,5): det(initial)=-2; det A(2^w)=-138819236389044879360; shift=4
+(3,7): det(initial)=2; det A(2^w)=1043716511630204730993199692141157421909278720; shift=7
+(5,3): det(initial)=-2; det A(2^w)=-138819236389044879360; shift=4
+(5,5): det(initial)=-2; det A(2^w)=173700619315215224575866657346420736; shift=4
+(5,7): det(initial)=2; det A(2^w)=-1036242793341644319404183747610007862765671868978127357096909947214395755038329605718016; shift=8
+(7,3): det(initial)=2; det A(2^w)=1043716511630204730993199692141157421909278720; shift=7
+(7,5): det(initial)=2; det A(2^w)=-1036242793341644319404183747610007862765671868978127357096909947214395755038329605718016; shift=8
+(7,7): det(initial)=2; det A(2^w)=100610881018689233501705480194166943835466306255909451525487950969167432936819084364709925751430449205805543974164135335615514279936; shift=9
+supplied construction: 325 structural pairs through 51; no large incidence determinants; default modulus verified prime
+
+The independent small-case calculations do not import the supplied checker.
+The final 325-case sweep does import it and is structural QA only.
+The historical verifier's 130-case run was inspected, not rerun.
+No finite computation is used to infer the uniform graph lemma.
