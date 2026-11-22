@@ -72,13 +72,21 @@ Toolchain `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0` (revision
 `56a005855ea17e0b0958f73ec801ae140b0a1679`). After deleting the project's own
 build products, `lake build` ended with
 
-    Build completed successfully (3145 jobs).
+    Build completed successfully (3181 jobs).
 
 and the axiom check printed
 
     jacobian_det_ne_zero : ∀ (n m : ℕ) [inst : NeZero n] [inst_1 : NeZero m],
       Odd n → Odd m → 3 ≤ n → 3 ≤ m → (jacobian n m).det ≠ 0
     'OddCycleJacobian.jacobian_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+    @isBasisPair_iff : ∀ {n m : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (H : SimpleGraph (Fin m))
+      [inst_1 : DecidableRel H.Adj], 3 ≤ n → 3 ≤ m → (IsBasisPair G H ↔ IsOddCycleUnion G ∧ IsOddCycleUnion H)
+    'OddCycleJacobian.isBasisPair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+    @rightKernelTrivial_top : ∀ {n m : ℕ}, 3 ≤ n → 3 ≤ m → RightKernelTrivial ⊤ ⊤
+    'OddCycleJacobian.rightKernelTrivial_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+    @isBasisPair_cycleGraph_iff : ∀ {n m : ℕ},
+      3 ≤ n → 3 ≤ m → (IsBasisPair (SimpleGraph.cycleGraph n) (SimpleGraph.cycleGraph m) ↔ Odd n ∧ Odd m)
+    'OddCycleJacobian.isBasisPair_cycleGraph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 `grep -n "sorry\|native_decide" lean/OddCycleJacobian/*.lean` returned nothing.
 
@@ -90,5 +98,6 @@ finite ranges, and that the two lowest-weight permutations in the (3,3) case
 do not cancel. They are not a proof of Theorem 3.3 and are not used by it.
 
 The Lean build is a proof of Theorem 3.3 (determinant nonzero over Q) for all
-odd n, m >= 3, relative to the definitions in `lean/OddCycleJacobian/Defs.lean`.
-It does not cover Section 4 of the manuscript.
+odd n, m >= 3, and of Theorem 4.2 as a statement about Jacobian rows, relative
+to the definitions in `lean/OddCycleJacobian/Defs.lean`, `Cycles.lean` and
+`Basis.lean`. It does not cover analytic spread.

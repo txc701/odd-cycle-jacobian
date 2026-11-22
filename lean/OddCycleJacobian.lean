@@ -2,3 +2,6 @@ import OddCycleJacobian.Defs
 import OddCycleJacobian.Kernel
 import OddCycleJacobian.Pattern
 import OddCycleJacobian.Main
+import OddCycleJacobian.Cycles
+import OddCycleJacobian.PairKernel
+import OddCycleJacobian.Basis

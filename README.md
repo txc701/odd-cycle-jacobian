@@ -46,7 +46,7 @@ manuscript is proved directly.
 | The paper (LaTeX source and compiled PDF, 10 pages) | `manuscript/ODD_CYCLE_JACOBIAN_MANUSCRIPT.tex`, `manuscript/ODD_CYCLE_JACOBIAN_MANUSCRIPT.pdf` |
 | Verified natural-language blueprint the paper was written from (Lemmas 1-3 and the Theorem) | `docs/blueprint_verified.md` |
 | Statement-by-statement map from the paper to the blueprint and audit | `docs/MANUSCRIPT_CORRESPONDENCE.md` |
-| Lean 4 proof of Theorem 3.3 (statement and file-by-file map) | `lean/README.md`, `lean/OddCycleJacobian/` |
+| Lean 4 proofs of Theorem 3.3 and Theorem 4.2 in Jacobian form (statements and file-by-file map) | `lean/README.md`, `lean/OddCycleJacobian/` |
 | Reduction from the odd-cycle determinant to the basis-pair classification | `docs/BASIS_REDUCTION.md` |
 | Cold-start adversarial audit of the blueprint and of the reduction | `docs/INDEPENDENT_AUDIT.md` |
 | Original problem statement given to the reasoning system | `docs/PROBLEM_STATEMENT.md` |
@@ -91,14 +91,19 @@ confused.
 1. **The mathematical proof.** The manuscript gives a uniform argument for all
    odd n, m. Its logic depends on no computation. It has **not** been
    refereed by a journal or checked by a mathematician outside this project.
-2. **A Lean 4 formalization of Theorem 3.3 only.** `lean/` contains a
-   machine-checked proof that det A_{n,m}(X) is a nonzero polynomial over Q
-   for all odd n, m >= 3 (`jacobian_det_ne_zero`, standard axioms only, no
-   `sorry`). It follows the manuscript's construction but proves Lemma 3.2 in
-   kernel form: the selected incidence matrix is nonsingular. It does not
-   certify the value +-2, the unicyclic structure, Theorem 4.2,
-   Corollary 4.3, or anything about analytic spread. See `lean/README.md` for
-   the exact statement and the list of differences.
+2. **A Lean 4 formalization of Theorem 3.3 and of Theorem 4.2 in Jacobian
+   form.** `lean/` contains machine-checked proofs (standard axioms only, no
+   `sorry`) of two statements. First, det A_{n,m}(X) is a nonzero polynomial
+   over Q for all odd n, m >= 3 (`jacobian_det_ne_zero`). Second, for graphs
+   G, H on n, m >= 3 vertices, the Jacobian H(G,H) has nm linearly
+   independent rows if and only if both graphs are disjoint unions of odd
+   cycles (`isBasisPair_iff`). The Lean proof of the first statement follows
+   the manuscript's construction but proves Lemma 3.2 in kernel form: the
+   selected incidence matrix is nonsingular. It does not certify the value
+   +-2 or the unicyclic structure. **Nothing about analytic spread is
+   formalized**: the step from Jacobian rank to l(J_{G,H}) is
+   Landsittel-Nevo Proposition 1.4 and remains a citation. See
+   `lean/README.md` for the exact statements and the list of differences.
 3. **Finite computer checks.** `check_tropical_construction.py` verifies the
    construction for finitely many pairs (28 by default, 325 structurally in
    the audit script). These checks catch errors in the formulas for D, w and
@@ -137,7 +142,7 @@ Conjecture 6.8 was found in arXiv full-text searches on 21 November 2026
     LICENSE                   Apache License 2.0 (applies to the code)
     manuscript/               LaTeX source and compiled PDF
     checker/                  the two Python checkers
-    lean/                     Lean 4 formalization of Theorem 3.3
+    lean/                     Lean 4 formalization (Theorems 3.3 and 4.2, Jacobian form)
     docs/                     blueprint, audit, correspondence notes, records
 
 ## License
