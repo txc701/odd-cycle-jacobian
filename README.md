@@ -46,6 +46,7 @@ manuscript is proved directly.
 | The paper (LaTeX source and compiled PDF, 10 pages) | `manuscript/ODD_CYCLE_JACOBIAN_MANUSCRIPT.tex`, `manuscript/ODD_CYCLE_JACOBIAN_MANUSCRIPT.pdf` |
 | Verified natural-language blueprint the paper was written from (Lemmas 1-3 and the Theorem) | `docs/blueprint_verified.md` |
 | Statement-by-statement map from the paper to the blueprint and audit | `docs/MANUSCRIPT_CORRESPONDENCE.md` |
+| Lean 4 proof of Theorem 3.3 (statement and file-by-file map) | `lean/README.md`, `lean/OddCycleJacobian/` |
 | Reduction from the odd-cycle determinant to the basis-pair classification | `docs/BASIS_REDUCTION.md` |
 | Cold-start adversarial audit of the blueprint and of the reduction | `docs/INDEPENDENT_AUDIT.md` |
 | Original problem statement given to the reasoning system | `docs/PROBLEM_STATEMENT.md` |
@@ -84,18 +85,25 @@ repository was assembled and the output observed.
 
 ## What has and has not been verified
 
-Three different things are in this repository, and they should not be
+Four different things are in this repository, and they should not be
 confused.
 
 1. **The mathematical proof.** The manuscript gives a uniform argument for all
-   odd n, m. Its logic depends on no computation. It has been read by its
-   author and by the reviewers described below, but it has **not** been
+   odd n, m. Its logic depends on no computation. It has **not** been
    refereed by a journal or checked by a mathematician outside this project.
-2. **Finite computer checks.** `check_tropical_construction.py` verifies the
+2. **A Lean 4 formalization of Theorem 3.3 only.** `lean/` contains a
+   machine-checked proof that det A_{n,m}(X) is a nonzero polynomial over Q
+   for all odd n, m >= 3 (`jacobian_det_ne_zero`, standard axioms only, no
+   `sorry`). It follows the manuscript's construction but proves Lemma 3.2 in
+   kernel form: the selected incidence matrix is nonsingular. It does not
+   certify the value +-2, the unicyclic structure, Theorem 4.2,
+   Corollary 4.3, or anything about analytic spread. See `lean/README.md` for
+   the exact statement and the list of differences.
+3. **Finite computer checks.** `check_tropical_construction.py` verifies the
    construction for finitely many pairs (28 by default, 325 structurally in
    the audit script). These checks catch errors in the formulas for D, w and
    the graph; they prove nothing about the general case.
-3. **Informal AI review.** The proof was found in September 2026 by the
+4. **Informal AI review.** The proof was found in September 2026 by the
    Rethlas generation agent (an informal reasoning agent; see Ju et al.,
    "Automated Conjecture Resolution with Formal Verification",
    [arXiv:2604.03789](https://arxiv.org/abs/2604.03789), and the
@@ -105,9 +113,10 @@ confused.
    `docs/pilot_report.md`). A separate cold-start adversarial audit was then
    carried out without reading that verdict first; its report is
    `docs/INDEPENDENT_AUDIT.md`, with its executed commands in
-   `docs/independent_audit_checks.txt`. All of these are natural-language
-   reviews by language-model agents. **There is no Lean or other
-   proof-assistant formalization of this result.**
+   `docs/independent_audit_checks.txt`. These are natural-language reviews by
+   language-model agents and were written before the Lean formalization
+   existed; where they say that no Lean certification exists, they describe
+   the state in September 2026.
 
 ## Status of the source paper
 
@@ -128,6 +137,7 @@ Conjecture 6.8 was found in arXiv full-text searches on 21 November 2026
     LICENSE                   Apache License 2.0 (applies to the code)
     manuscript/               LaTeX source and compiled PDF
     checker/                  the two Python checkers
+    lean/                     Lean 4 formalization of Theorem 3.3
     docs/                     blueprint, audit, correspondence notes, records
 
 ## License

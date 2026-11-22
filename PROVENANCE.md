@@ -80,7 +80,15 @@ No theorem, lemma, proof, or definition was edited.
   reduction before consulting the earlier verdict.
 
 All three are informal natural-language checks by language-model agents.
-No Lean formalization exists.
+None of them involved Lean.
+
+## Lean formalization
+
+The files under `lean/` were written on 2026-11-22 by an AI coding assistant
+(Claude) working from the manuscript and the blueprint, after the documents
+above were frozen. They formalize Theorem 3.3 only. The Lean kernel is the
+only check they have received; `lean/README.md` lists what is and is not
+covered.
 
 ## Literature check on 2026-11-21
 

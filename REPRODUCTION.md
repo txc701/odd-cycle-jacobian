@@ -61,9 +61,34 @@ Observed output (0.29 s wall clock, exit code 0):
 This output is identical to the record of the 2026-09-08 audit run in
 `docs/independent_audit_checks.txt`.
 
-## 5. What these runs do and do not show
+## 5. Build the Lean formalization
 
-They confirm that the formulas in Section 3 of the manuscript, as implemented
-in the two scripts, behave as the manuscript says for the listed finite
-ranges, and that the two lowest-weight permutations in the (3,3) case do
-not cancel. They are not a proof of Theorem 3.3 and are not used by it.
+    cd lean
+    lake exe cache get
+    lake build
+    lake env lean OddCycleJacobian/AxiomCheck.lean
+
+Toolchain `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0` (revision
+`56a005855ea17e0b0958f73ec801ae140b0a1679`). After deleting the project's own
+build products, `lake build` ended with
+
+    Build completed successfully (3145 jobs).
+
+and the axiom check printed
+
+    jacobian_det_ne_zero : ∀ (n m : ℕ) [inst : NeZero n] [inst_1 : NeZero m],
+      Odd n → Odd m → 3 ≤ n → 3 ≤ m → (jacobian n m).det ≠ 0
+    'OddCycleJacobian.jacobian_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+`grep -n "sorry\|native_decide" lean/OddCycleJacobian/*.lean` returned nothing.
+
+## 6. What these runs do and do not show
+
+The Python runs confirm that the formulas in Section 3 of the manuscript, as
+implemented in the two scripts, behave as the manuscript says for the listed
+finite ranges, and that the two lowest-weight permutations in the (3,3) case
+do not cancel. They are not a proof of Theorem 3.3 and are not used by it.
+
+The Lean build is a proof of Theorem 3.3 (determinant nonzero over Q) for all
+odd n, m >= 3, relative to the definitions in `lean/OddCycleJacobian/Defs.lean`.
+It does not cover Section 4 of the manuscript.
