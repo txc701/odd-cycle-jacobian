@@ -53,7 +53,7 @@ repository, and the files above are its mathematically relevant content.
 ## Changes made to the manuscript during assembly
 
 The LaTeX source was taken from the author's working copy, including its
-blank `pdfauthor` field. Two further edits were made, both outside the
+blank `pdfauthor` field. Three further edits were made, all outside the
 mathematical content:
 
 1. Section 5 (Reproducibility) previously pointed to the checker at a commit
@@ -65,6 +65,13 @@ mathematical content:
    and the paper Ju et al., arXiv:2604.03789v2, and an entry for this
    repository was added. The acknowledgment now says "Rethlas reasoning
    agent" and "verification agent", following the terminology of that paper.
+
+3. After the Lean formalization was added, Section 5 was retitled
+   "Reproducibility and formal verification" and gained one paragraph stating
+   what the Lean development proves and what it does not. The sentence in the
+   acknowledgment that said no Lean certification existed was replaced by a
+   pointer to that paragraph. `docs/MANUSCRIPT_CORRESPONDENCE.md` predates
+   this edit and still describes the earlier acknowledgment.
 
 No theorem, lemma, proof, or definition was edited.
 

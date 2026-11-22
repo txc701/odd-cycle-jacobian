@@ -11,11 +11,11 @@ repository, on macOS with Python 3.13.0 and TeX Live 2024 (pdfTeX
 
 Result: exit code 0 after two pdflatex runs; the log reports
 
-    Output written on ODD_CYCLE_JACOBIAN_MANUSCRIPT.pdf (10 pages, 311028 bytes).
+    Output written on ODD_CYCLE_JACOBIAN_MANUSCRIPT.pdf (10 pages, 312792 bytes).
 
 `grep "LaTeX Warning" ODD_CYCLE_JACOBIAN_MANUSCRIPT.log` returned nothing
 (no undefined references or citations). SHA-256 of the compiled PDF:
-`a0bba954e4e545898c34de9e6cfd406074f6af409a7d5a1a3f6b0e5002672763`.
+`6dedf257e5b1ea9c94f447ed25d387aecd4bf1ead5143018a56652db75a6f3ad`.
 The PDF metadata has an empty Author field (set deliberately in the source).
 
 ## 2. Run the checker with default arguments

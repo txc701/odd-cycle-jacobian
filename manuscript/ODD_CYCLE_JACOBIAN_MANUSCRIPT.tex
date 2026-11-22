@@ -569,7 +569,7 @@ No rank formula is asserted here when either cycle length is even, and no
 claim is made that the characteristic hypotheses in the cited
 commutative-algebra bridge can be removed.
 
-\section{Reproducibility}
+\section{Reproducibility and formal verification}\label{sec:repro}
 
 The exact checker accompanying the frozen proof is
 \begin{center}
@@ -588,6 +588,22 @@ This finite computation is reproducibility support only.  The quantified
 proof is Lemmas~\ref{lem:integrate} and \ref{lem:selected-graph}, and no
 computational output is used in Theorem~\ref{thm:jacobian}.
 
+The directory \texttt{lean/} of the same repository contains a formalization
+in Lean~4 with Mathlib.  It proves Theorem~\ref{thm:jacobian} in the form
+$\det A_{n,m}(X)\neq0$ in $\Q[x_{ij}]$, and
+Theorem~\ref{thm:basis-classification} in the following Jacobian form: for
+graphs $G,H$ on $n,m\geq3$ vertices, the matrix $\cH(G,H)$ over
+$\Q[x_{ik}]$ has $nm$ rows that are linearly independent if and only if both
+graphs are disjoint unions of odd cycles.  It also proves directly that
+$\cH(K_n,K_m)$ has rank $nm$.  The formal proof of
+Theorem~\ref{thm:jacobian} uses the weights of Lemma~\ref{lem:integrate} and
+establishes Lemma~\ref{lem:selected-graph} in the weaker form that the
+unsigned incidence matrix of $\Gamma_E$ is nonsingular.  The value $\pm2$ of
+its determinant, the unicyclic structure of $\Gamma_E$, and the second
+assertion of Lemma~\ref{lem:initial-form} are not formalized.  No statement
+about analytic spread is formalized; in particular
+Proposition~\ref{prop:LN-bridge} remains a citation.
+
 \section*{Acknowledgment}
 
 The proof was discovered using the Rethlas reasoning agent
@@ -595,8 +611,9 @@ The proof was discovered using the Rethlas reasoning agent
 natural-language blueprint, after which a separate cold-start adversarial
 audit was carried out without consulting the earlier verdict until the
 initial assessment had been recorded.  These were
-informal AI-assisted checks, not a Lean certification or a certification by
-another proof assistant.
+informal AI-assisted checks.  The Lean formalization described in
+Section~\ref{sec:repro} was written afterwards with an AI coding assistant
+and is checked by the Lean kernel; its scope is stated there.
 
 \begin{thebibliography}{99}
 
