@@ -41,6 +41,10 @@ a paper claiming to prove Conjecture 6.8, or a public resolution of its
 odd--odd case. This was intentionally a short targeted check and is not proof
 that the conjecture remains open.
 
+Note added 2026-11-28: the check missed a Zenodo preprint of 2026-08-04 that
+proves Conjecture 6.8 in characteristic zero. See "Prior work" in
+`README.md`.
+
 Primary URLs checked:
 
 - <https://arxiv.org/abs/2607.07458>

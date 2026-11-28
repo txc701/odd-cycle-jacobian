@@ -45,8 +45,14 @@ unicyclic graph whose cycle is odd; its determinant is $\pm2$, so the two
 lowest-weight determinant terms do not cancel.  As a consequence, over a
 field of characteristic zero, a pair of finite simple graphs is a basis pair
 in the sense of Landsittel and Nevo if and only if both graphs are disjoint
-unions of odd cycles.  This proves the characteristic-zero case of their
-Conjecture~1.10 and the odd--odd case of their Conjecture~6.8.
+unions of odd cycles.  These are the characteristic-zero case of their
+Conjecture~1.10 and the odd--odd case of their Conjecture~6.8.  Both
+statements have been obtained by others: the determinant theorem by
+Poindexter, in a preprint that precedes this note, and the basis
+characterization by Li, in every characteristic other than two.  The
+contribution that remains particular to this note is a self-contained proof
+by weighted initial forms together with a Lean~4 formalization of both
+theorems in their Jacobian form.
 \end{abstract}
 
 \maketitle
@@ -71,6 +77,42 @@ odd cycles.  With indices in $\Z/n\Z\times\Z/m\Z$, set
 The main result of this note is that the $nm$-by-$nm$ Jacobian of these
 polynomials has nonzero determinant whenever $n$ and $m$ are odd.  The proof
 is uniform in both lengths.
+
+\subsection*{Related work}
+The results of this note are not new.  Poindexter \cite{Poindexter}, in a
+preprint posted on 4~August 2026, determines the rank and the kernel of the
+Jacobian for every pair of cycles over a field of characteristic zero
+\cite[Theorem~2.2]{Poindexter} and deduces all three cases of
+Conjecture~6.8 \cite[Corollary~2.3]{Poindexter}.  The odd--odd case of his
+theorem is Theorem~\ref{thm:jacobian} below, and it precedes this note.
+According to its abstract, his argument in that case specializes the
+variables to powers of one parameter and uses the signless incidence matrix
+of a graph whose components are odd-unicyclic, together with a
+two-dimensional Schur complement.  The argument given here also ends at the
+incidence matrix of an odd-unicyclic graph, but reaches it through integral
+weights and an initial form, and the graph is connected, so no Schur
+complement is needed.  We have not compared the two proofs in detail.
+
+Li \cite{Li}, in a preprint dated November 2026, computes
+$\ell(J_{G,H})$ for all connected graphs $G,H$ that each contain a cycle,
+over every field of characteristic other than two
+\cite[Theorem~1.1]{Li}, and proves the basis-pair characterization of
+Conjecture~1.10 in every such characteristic
+\cite[Corollaries~6.4 and~6.5]{Li}.  That result contains
+Theorem~\ref{thm:basis-classification} below, which is restricted to
+characteristic zero.
+
+The proofs in this note were found in September 2026, and the note was
+written without knowledge of either preprint.  The literature searches made
+at the time, which are recorded in the accompanying repository, did not
+find \cite{Poindexter}; we learned of both preprints on 28~November 2026.
+We make no claim of priority.  What this note adds is a second proof of the
+determinant theorem and a formalization in Lean~4 of
+Theorem~\ref{thm:jacobian} and of the Jacobian form of
+Theorem~\ref{thm:basis-classification}, described in
+Section~\ref{sec:repro}.  To our knowledge neither preprint contains a
+complete formal proof of these statements; \cite{Poindexter} reports a
+partial Lean formalization of some of its lemmas.
 
 The construction is as follows.  Multiplying each Jacobian column by its
 variable makes the four nonzero entries in every row into two copies of one
@@ -549,7 +591,7 @@ formulation follows from Proposition~\ref{prop:LN-bridge}.
 \end{proof}
 
 \begin{corollary}\label{cor:conjectures}
-Theorem~\ref{thm:basis-classification} proves the characteristic-zero case of
+Theorem~\ref{thm:basis-classification} is the characteristic-zero case of
 Landsittel--Nevo Conjecture~1.10.  For odd $n,m\geq3$, one also has
 \[
  \ell(J_{C_n,C_m})=nm
@@ -567,7 +609,10 @@ identity, Proposition~\ref{prop:LN-bridge}.
 
 No rank formula is asserted here when either cycle length is even, and no
 claim is made that the characteristic hypotheses in the cited
-commutative-algebra bridge can be removed.
+commutative-algebra bridge can be removed.  Both points are settled
+elsewhere: the even cases of Conjecture~6.8 in characteristic zero by
+Poindexter \cite[Corollary~2.3]{Poindexter}, and Conjecture~1.10 in every
+characteristic other than two by Li \cite[Corollary~6.5]{Li}.
 
 \section{Reproducibility and formal verification}\label{sec:repro}
 
@@ -623,6 +668,18 @@ S.~Landsittel and E.~Nevo,
 arXiv:2607.07458v1 (2026),
 \url{https://arxiv.org/abs/2607.07458v1}.
 
+\bibitem{Li}
+A.~C.~Li,
+\emph{Analytic spread of graph pairs containing cycles},
+preprint, November 2026,
+\url{https://github.com/crabsatellite/analytic-spread-cyclic-graph-pairs/releases/tag/v1.0.0}.
+
+\bibitem{Poindexter}
+D.~D.~Poindexter, Jr.,
+\emph{Analytic spread for a pair of cycles},
+Zenodo preprint, version~0.1, 4~August 2026,
+\url{https://doi.org/10.5281/zenodo.21799006}.
+
 \bibitem{Rethlas}
 frenzymath,
 \emph{Rethlas},
@@ -638,8 +695,10 @@ arXiv:2604.03789v2 (2026),
 
 \bibitem{Repo}
 X.~Tang,
-\emph{Odd-cycle Jacobians: manuscript, checker, and review notes},
-source repository accompanying this note, 2026.
+\emph{Odd-cycle Jacobians: manuscript, checker, Lean formalization, and
+review notes},
+GitHub repository, 2026,
+\url{https://github.com/txc701/odd-cycle-jacobian}.
 
 \end{thebibliography}
 

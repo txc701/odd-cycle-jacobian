@@ -111,3 +111,23 @@ covered.
   consulted.
 
 These were keyword searches. They do not establish that the result is new.
+
+## Prior work found on 2026-11-28
+
+The searches above and the one of 2026-09-07 (`docs/SOURCE_STATUS.md`) missed
+a preprint that already existed, and a second one appeared afterwards. Neither
+is on arXiv.
+
+* D. D. Poindexter, Jr., "Analytic Spread for a Pair of Cycles", Zenodo,
+  version 0.1, doi:10.5281/zenodo.21799006, publication date 2026-08-04.
+  Theorem 2.2 and Corollary 2.3 settle Conjecture 6.8 in characteristic zero,
+  including the odd-odd case proved here as Theorem 3.3.
+* A. C. Li, "Analytic Spread of Graph Pairs Containing Cycles", GitHub
+  release v1.0.0 of crabsatellite/analytic-spread-cyclic-graph-pairs,
+  published 2026-11-28. Corollaries 6.4 and 6.5 prove Conjecture 1.10 in
+  every characteristic other than two.
+
+The statements of both preprints were read on 2026-11-28; their proofs were
+not checked. The manuscript and README were revised on that date to cite
+them. The frozen documents in `docs/` were left as written and describe the
+state of knowledge at their own dates.

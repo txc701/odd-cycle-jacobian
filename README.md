@@ -1,5 +1,32 @@
 # Odd-cycle Jacobians and bases for pairs of graphs
 
+## Prior work (added 28 November 2026)
+
+The two theorems below are **not new**, and this repository makes no claim of
+priority.
+
+* D. D. Poindexter, Jr., "Analytic Spread for a Pair of Cycles", Zenodo
+  preprint v0.1, 4 August 2026,
+  [doi:10.5281/zenodo.21799006](https://doi.org/10.5281/zenodo.21799006).
+  Its Theorem 2.2 gives the rank and kernel of the cycle-pair Jacobian in
+  characteristic zero and its Corollary 2.3 gives all three lines of
+  Landsittel-Nevo Conjecture 6.8. The odd-odd case is Theorem 3.3 here, and
+  it is earlier than this work.
+* A. C. Li, "Analytic Spread of Graph Pairs Containing Cycles", preprint,
+  November 2026,
+  [release v1.0.0](https://github.com/crabsatellite/analytic-spread-cyclic-graph-pairs/releases/tag/v1.0.0).
+  Its Corollaries 6.4 and 6.5 prove Landsittel-Nevo Conjecture 1.10 in every
+  characteristic other than two, which contains Theorem 4.2 here
+  (characteristic zero only).
+
+The proofs here were found in September 2026 without knowledge of either
+preprint; the literature searches of 7 September and 21 November 2026 did
+not find the first one. Both were found on 28 November 2026. What this
+repository offers beyond them is the Lean 4 formalization in `lean/`
+(complete proofs, no `sorry`, of Theorem 3.3 and of the Jacobian form of
+Theorem 4.2) and a second proof of the determinant theorem by weighted
+initial forms. The two proofs have not been compared line by line.
+
 ## The result
 
 For every pair of odd integers n, m >= 3, index variables x_{ij} by
@@ -43,7 +70,7 @@ manuscript is proved directly.
 
 | What | File |
 |---|---|
-| The paper (LaTeX source and compiled PDF, 10 pages) | `manuscript/ODD_CYCLE_JACOBIAN_MANUSCRIPT.tex`, `manuscript/ODD_CYCLE_JACOBIAN_MANUSCRIPT.pdf` |
+| The paper (LaTeX source and compiled PDF, 11 pages) | `manuscript/ODD_CYCLE_JACOBIAN_MANUSCRIPT.tex`, `manuscript/ODD_CYCLE_JACOBIAN_MANUSCRIPT.pdf` |
 | Verified natural-language blueprint the paper was written from (Lemmas 1-3 and the Theorem) | `docs/blueprint_verified.md` |
 | Statement-by-statement map from the paper to the blueprint and audit | `docs/MANUSCRIPT_CORRESPONDENCE.md` |
 | Lean 4 proofs of Theorem 3.3 and Theorem 4.2 in Jacobian form (statements and file-by-file map) | `lean/README.md`, `lean/OddCycleJacobian/` |
@@ -130,9 +157,10 @@ The manuscript cites Landsittel-Nevo arXiv:2607.07458 **v1** (submitted
 v1, and the numbering Proposition 1.4, Theorem 1.6, Conjecture 1.10,
 Conjecture 6.8 was confirmed against the v1 PDF. The paper's TeX source and
 PDF are not bundled here; see `docs/SOURCE_STATUS.md` for the September 2026
-check. No published or preprint resolution of Conjecture 1.10 or
-Conjecture 6.8 was found in arXiv full-text searches on 21 November 2026
-(queries recorded in `PROVENANCE.md`). A search is not proof that none exists.
+check. The arXiv full-text searches of 21 November 2026 (queries recorded in
+`PROVENANCE.md`) found no resolution of Conjecture 1.10 or Conjecture 6.8.
+That result was incomplete: two preprints that resolve them, neither on
+arXiv, are listed under "Prior work" at the top of this file.
 
 ## Repository layout
 
